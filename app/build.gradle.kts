@@ -4,13 +4,17 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-// local.properties файлынан құпияларды оқу
+// local.properties файлынан құпияларды оқу (компьютерде)
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) {
         f.inputStream().use { load(it) }
     }
 }
+
+// local.properties немесе CI орта айнымалысынан оқу
+fun secret(name: String): String =
+    localProps.getProperty(name) ?: System.getenv(name) ?: ""
 
 android {
     namespace = "com.example.releaseapp"
@@ -32,12 +36,12 @@ android {
 
     signingConfigs {
         create("release") {
-            val storePath = localProps.getProperty("KEYSTORE_FILE")
-            if (storePath != null) {
+            val storePath = secret("KEYSTORE_FILE")
+            if (storePath.isNotEmpty()) {
                 storeFile = rootProject.file(storePath)
-                storePassword = localProps.getProperty("KEYSTORE_PASSWORD")
-                keyAlias = localProps.getProperty("KEY_ALIAS")
-                keyPassword = localProps.getProperty("KEY_PASSWORD")
+                storePassword = secret("KEYSTORE_PASSWORD")
+                keyAlias = secret("KEY_ALIAS")
+                keyPassword = secret("KEY_PASSWORD")
             }
         }
     }
@@ -47,7 +51,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             buildConfigField("String", "BASE_URL", "\"https://dev.api.example.com/\"")
-            buildConfigField("String", "API_KEY", "\"${localProps.getProperty("API_KEY_DEBUG", "")}\"")
+            buildConfigField("String", "API_KEY", "\"${secret("API_KEY_DEBUG")}\"")
         }
 
         create("staging") {
@@ -55,12 +59,12 @@ android {
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
             buildConfigField("String", "BASE_URL", "\"https://staging.api.example.com/\"")
-            buildConfigField("String", "API_KEY", "\"${localProps.getProperty("API_KEY_STAGING", "")}\"")
+            buildConfigField("String", "API_KEY", "\"${secret("API_KEY_STAGING")}\"")
             matchingFallbacks += "debug"
         }
 
         release {
-            // 4-тапсырма: R8 + ресурстарды сығу
+            // R8: кодты кішірейту, обфускация, ресурстарды сығу
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -68,9 +72,8 @@ android {
                 "proguard-rules.pro"
             )
             buildConfigField("String", "BASE_URL", "\"https://api.example.com/\"")
-            buildConfigField("String", "API_KEY", "\"${localProps.getProperty("API_KEY_RELEASE", "")}\"")
+            buildConfigField("String", "API_KEY", "\"${secret("API_KEY_RELEASE")}\"")
 
-            // УАҚЫТША: 5-тапсырмада нақты keystore-мен ауыстырамыз
             signingConfig = signingConfigs.getByName("release")
         }
     }
