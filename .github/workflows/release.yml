@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Decode keystore
+        run: |
+          mkdir -p keystore
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore/release.jks
+
+      - name: Build signed AAB and APK
+        env:
+          KEYSTORE_FILE: keystore/release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          API_KEY_RELEASE: ${{ secrets.API_KEY_RELEASE }}
+        run: ./gradlew bundleRelease assembleRelease
+
+      - name: Upload build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/mapping/release/mapping.txt
+
+  internal:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: internal
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+
+      - name: Publish pre-release (internal track)
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            bundle/release/app-release.aab
+            apk/release/app-release.apk
+
+  production:
+    needs: internal
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+
+      - name: Publish full release (production)
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: false
+          make_latest: true
+          files: |
+            bundle/release/app-release.aab
+            apk/release/app-release.apk
