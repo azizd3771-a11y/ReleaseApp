@@ -44,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         btnClick.setOnClickListener(v -> {
+            int percent = 100 / (3 - count); // ӘДЕЙІ БАГ (лаб үшін): 4-ші басқанда крэш
             count++;
             updateCount();
             analytics.logEvent("click_button", null);
