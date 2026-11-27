@@ -28,3 +28,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Counter screen with Click and Reset buttons.
 - Build variants: debug, staging, release.
 - API URL and keys moved to local.properties.
+
+## [1.2.1] - 2026-11-27
+### Fixed
+- Crash on 4th click (division by zero) introduced in 1.2.0.
+
+## [1.2.0] - 2026-11-27 [WITHDRAWN]
+### Changed
+- New click logic (contained a critical bug, never reached production).
