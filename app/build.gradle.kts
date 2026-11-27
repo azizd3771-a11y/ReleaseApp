@@ -2,9 +2,10 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
-// local.properties файлынан құпияларды оқу (компьютерде)
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) {
@@ -12,7 +13,6 @@ val localProps = Properties().apply {
     }
 }
 
-// local.properties немесе CI орта айнымалысынан оқу
 fun secret(name: String): String =
     localProps.getProperty(name) ?: System.getenv(name) ?: ""
 
@@ -24,8 +24,8 @@ android {
         applicationId = "kz.student.releaseapp"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -64,7 +64,6 @@ android {
         }
 
         release {
-            // R8: кодты кішірейту, обфускация, ресурстарды сығу
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -88,6 +87,11 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.constraintlayout)
+
+    implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

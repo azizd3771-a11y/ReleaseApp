@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "109702992754",
+    "project_id": "releaseapp-ce358",
+    "storage_bucket": "releaseapp-ce358.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109702992754:android:0a14e2cc2b39ac87db03eb",
+        "android_client_info": {
+          "package_name": "kz.student.releaseapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9rFIbVSoE7fNCRJ7dCO10NQoh_quGDHI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109702992754:android:101bc34d3390e9e7db03eb",
+        "android_client_info": {
+          "package_name": "kz.student.releaseapp.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9rFIbVSoE7fNCRJ7dCO10NQoh_quGDHI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:109702992754:android:57408153c9921ab2db03eb",
+        "android_client_info": {
+          "package_name": "kz.student.releaseapp.staging"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9rFIbVSoE7fNCRJ7dCO10NQoh_quGDHI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

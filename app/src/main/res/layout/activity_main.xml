@@ -37,8 +37,21 @@
         android:text="Click" />
 
     <Button
+        android:id="@+id/btnPlus5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+5" />
+
+    <Button
         android:id="@+id/btnReset"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Reset" />
+
+    <Button
+        android:id="@+id/btnCrash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Test crash" />
+
 </LinearLayout>
